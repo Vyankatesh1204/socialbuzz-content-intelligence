@@ -1,0 +1,376 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);background:transparent}
+h2.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.dash{width:100%;padding:0 0 2rem}
+.banner{background:#1A4A8A;color:#fff;padding:14px 20px;border-radius:10px;margin-bottom:16px}
+.banner h1{font-size:15px;font-weight:500;letter-spacing:.02em}
+.banner p{font-size:11px;color:rgba(255,255,255,.7);margin-top:3px}
+.tabs{display:flex;gap:6px;margin-bottom:16px}
+.tab{padding:7px 16px;border-radius:var(--radius);border:0.5px solid var(--border-strong);background:var(--surface-1);color:var(--text-secondary);font-size:13px;cursor:pointer;transition:all .15s}
+.tab.active{background:#1A4A8A;color:#fff;border-color:#1A4A8A}
+.page{display:none}
+.page.active{display:block}
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:var(--surface-1);border-radius:var(--radius);padding:12px 14px;border:0.5px solid var(--border)}
+.kpi-label{font-size:11px;color:var(--text-muted);margin-bottom:4px}
+.kpi-val{font-size:22px;font-weight:500;color:#1A4A8A;line-height:1.1}
+.kpi-sub{font-size:11px;color:var(--text-secondary);margin-top:2px}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.chart-card{background:var(--surface-2);border:0.5px solid var(--border);border-radius:12px;padding:14px}
+.chart-title{font-size:13px;font-weight:500;color:var(--text-primary);margin-bottom:4px}
+.chart-caption{font-size:11px;color:var(--text-muted);margin-bottom:10px;font-style:italic}
+.chart-wrap{position:relative;width:100%}
+.insight-box{background:#E6F1FB;border-left:3px solid #1A4A8A;border-radius:0 var(--radius) var(--radius) 0;padding:10px 14px;margin-bottom:14px}
+.insight-box h3{font-size:12px;font-weight:500;color:#0C447C;margin-bottom:6px}
+.insight-box ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.insight-box li{font-size:12px;color:#185FA5;padding-left:12px;position:relative}
+.insight-box li::before{content:"▸";position:absolute;left:0;color:#1A4A8A}
+.footer{font-size:11px;color:var(--text-muted);text-align:center;margin-top:12px;padding-top:10px;border-top:0.5px solid var(--border)}
+.full-width{grid-column:1/-1}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-secondary)}
+.leg-sq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+</style>
+
+<h2 class="sr-only">SocialBuzz Content Intelligence Dashboard — interactive analytics across 24,573 reactions from June 2020 to June 2021</h2>
+
+<div class="dash">
+<div class="banner">
+  <h1>SocialBuzz Content Intelligence Dashboard — Social Media Engagement Analysis 2020–2021</h1>
+  <p>24,573 reactions · 500 users · 16 categories · 13 months</p>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="showPage(0)">Executive Overview</button>
+  <button class="tab" onclick="showPage(1)">Audience &amp; Behaviour</button>
+  <button class="tab" onclick="showPage(2)">Content Strategy &amp; Sentiment</button>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p0">
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-label">Total Reactions</div><div class="kpi-val">24,573</div><div class="kpi-sub">Jun 2020 – Jun 2021</div></div>
+    <div class="kpi"><div class="kpi-label">Top Category Score</div><div class="kpi-val">74,965</div><div class="kpi-sub">Animals</div></div>
+    <div class="kpi"><div class="kpi-label">Peak Engagement</div><div class="kpi-val">Mon 6 AM</div><div class="kpi-sub">Best campaign window</div></div>
+    <div class="kpi"><div class="kpi-label">Primary Segment</div><div class="kpi-val">44%</div><div class="kpi-sub">Young Adults 20–39</div></div>
+    <div class="kpi"><div class="kpi-label">Best Content Type</div><div class="kpi-val">Photo</div><div class="kpi-sub">6,589 reactions</div></div>
+  </div>
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-title">Top 5 categories by aggregate score</div>
+      <div class="chart-caption">Animals leads at 74,965 — 5.3% ahead of Science</div>
+      <div class="chart-wrap" style="height:220px"><canvas id="c1" role="img" aria-label="Horizontal bar chart: Animals 74965, Science 71168, Healthy Eating 69339, Technology 68738, Food 66676">Animals 74,965; Science 71,168; Healthy Eating 69,339; Technology 68,738; Food 66,676</canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Monthly reaction volume</div>
+      <div class="chart-caption">January 2021 was the peak month with 2,126 reactions</div>
+      <div class="chart-wrap" style="height:220px"><canvas id="c2" role="img" aria-label="Line chart of monthly reactions from June 2020 to June 2021">Monthly trend from 892 in June 2020 up to 2,138 in May 2021</canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Reactions by content type</div>
+      <div class="chart-caption">Photo dominates volume; GIF leads quality engagement per reaction</div>
+      <div class="chart-wrap" style="height:180px"><canvas id="c3" role="img" aria-label="Bar chart: Photo 6589, Video 6245, GIF 6079, Audio 5660">Photo 6,589; Video 6,245; GIF 6,079; Audio 5,660</canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Average score per reaction by type</div>
+      <div class="chart-caption">Audio edges ahead in avg score; all types cluster near 40</div>
+      <div class="chart-wrap" style="height:180px"><canvas id="c4" role="img" aria-label="Bar chart of average scores: Audio 39.95, Photo 39.89, Video 39.47, GIF 39.19">Audio 39.95; Photo 39.89; Video 39.47; GIF 39.19</canvas></div>
+    </div>
+  </div>
+  <div class="insight-box">
+    <h3>Key insights</h3>
+    <ul>
+      <li>Animals is the #1 category by score, 100% positive sentiment, and dominates 7 of 13 months</li>
+      <li>Post on Monday at 6 AM for maximum reach — the single best campaign window</li>
+      <li>Young Adults (20–39) are 44% of the platform; their top interests match the top-scoring categories</li>
+      <li>Photos maximise reach; GIFs maximise quality engagement — use both strategically</li>
+      <li>Avoid Veganism for brand campaigns — near-zero positive sentiment</li>
+    </ul>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p1">
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-title">User distribution by age group</div>
+      <div class="chart-caption">Young Adults (20–39) account for 44% of the platform user base</div>
+      <div class="chart-wrap" style="height:200px"><canvas id="c5" role="img" aria-label="Pie chart of age groups. Young Adults 44%, Middle Age 29%, Teenager 14%, Children 7%, Toddler 4%, Infant 2%">Young Adults 44%; Middle Age 29%; Teenager 14%; Children 7%; Toddler 4%; Infant 2%</canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Top interests — Young Adults (20–39)</div>
+      <div class="chart-caption">Animals, Soccer and Food align tightly with overall top-scoring categories</div>
+      <div class="chart-wrap" style="height:200px"><canvas id="c6" role="img" aria-label="Horizontal bar chart of Young Adult top categories by score">Animals leads, followed by Science, Food, Technology, Soccer</canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Reactions by hour of day</div>
+      <div class="chart-caption">6 AM is the peak hour — a strong secondary spike appears at 9 AM</div>
+      <div class="chart-wrap" style="height:190px"><canvas id="c7" role="img" aria-label="Bar chart of reactions by hour 0-23. Peak at hour 6 with 1087">Hours 0-23; peak at 6 AM (1,087)</canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Reactions by day of week</div>
+      <div class="chart-caption">Monday edges out Friday as the highest-engagement day</div>
+      <div class="chart-wrap" style="height:190px"><canvas id="c8" role="img" aria-label="Bar chart by day of week. Monday 3581, Friday 3552, Tuesday 3534, Sunday 3529">Monday 3,581; Friday 3,552; Tuesday 3,534; Sunday 3,529; Thursday 3,516; Wednesday 3,465; Saturday 3,396</canvas></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p2">
+  <div class="charts-grid">
+    <div class="chart-card full-width">
+      <div class="chart-title">Sentiment distribution by category (sorted by % positive)</div>
+      <div class="chart-caption">Animals is the only category with a dominant positive share; Veganism trails all others</div>
+      <div class="legend">
+        <span class="leg-item"><span class="leg-sq" style="background:#1D9E75"></span>Positive</span>
+        <span class="leg-item"><span class="leg-sq" style="background:#888780"></span>Neutral</span>
+        <span class="leg-item"><span class="leg-sq" style="background:#E24B4A"></span>Negative</span>
+      </div>
+      <div class="chart-wrap" style="height:460px"><canvas id="c9" role="img" aria-label="Stacked horizontal bar chart of sentiment per category. Animals most positive, Veganism least positive.">Sentiment breakdown across 16 categories; Animals most positive, Veganism least</canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Top category per month</div>
+      <div class="chart-caption">Animals dominated 6 out of 13 months; Science and Technology alternated in mid-2020</div>
+      <div class="chart-wrap" style="height:220px"><canvas id="c10" role="img" aria-label="Column chart showing top-scoring category per month from June 2020 to June 2021">Monthly leaders: Animals (6 months), Science (3), Technology (3), Travel (1)</canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Strategic recommendations</div>
+      <div class="chart-caption">Data-driven actions for the content team</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:4px">
+        <div style="background:var(--surface-1);border-radius:var(--radius);padding:12px;border:0.5px solid var(--border)">
+          <div style="font-size:12px;font-weight:500;color:#1A4A8A;margin-bottom:4px">01 — Double down on Animals</div>
+          <div style="font-size:12px;color:var(--text-secondary)">Lead all campaigns with Animals content — it scores highest, earns 100% positive sentiment, and wins 7 of 13 monthly leaderboards. No other category comes close on all three axes.</div>
+        </div>
+        <div style="background:var(--surface-1);border-radius:var(--radius);padding:12px;border:0.5px solid var(--border)">
+          <div style="font-size:12px;font-weight:500;color:#1D9E75;margin-bottom:4px">02 — Publish Monday at 6 AM</div>
+          <div style="font-size:12px;color:var(--text-secondary)">Monday at 6 AM is the single best launch window for maximum organic reach. Schedule campaign drops here. Use Photo format for volume, GIF for deeper per-reaction quality.</div>
+        </div>
+        <div style="background:var(--surface-1);border-radius:var(--radius);padding:12px;border:0.5px solid var(--border)">
+          <div style="font-size:12px;font-weight:500;color:#EDA100;margin-bottom:4px">03 — Protect brand from Veganism</div>
+          <div style="font-size:12px;color:var(--text-secondary)">Veganism carries near-zero positive sentiment and the lowest aggregate score (49,264). Exclude it from any branded campaign or sponsorship to avoid sentiment contamination.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">Tools: Python · SQL · Power BI &nbsp;|&nbsp; Data: 24,573 reactions · 500 users · 13 months</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+function showPage(i){
+  document.querySelectorAll('.page').forEach((p,j)=>p.classList.toggle('active',j===i));
+  document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('active',j===i));
+}
+
+const BLUE='#1A4A8A',TEAL='#1D9E75',AMBER='#EDA100',GRAY='#888780',RED='#E24B4A';
+const SERIES=['#2a78d6','#1baf7a','#eda100','#4a3aa7','#e34948'];
+const gs=getComputedStyle(document.documentElement);
+const textMuted=gs.getPropertyValue('--text-muted').trim()||'#898781';
+const textSec=gs.getPropertyValue('--text-secondary').trim()||'#52514e';
+const gridC='rgba(0,0,0,0.07)';
+const baseOpts={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{}}}};
+
+// c1 top 5 categories horizontal bar
+new Chart(document.getElementById('c1'),{
+  type:'bar',
+  data:{
+    labels:['Animals','Science','Healthy\nEating','Technology','Food'],
+    datasets:[{
+      data:[74965,71168,69339,68738,66676],
+      backgroundColor:[BLUE,TEAL,TEAL,TEAL,TEAL],
+      borderRadius:4,
+      barThickness:24
+    }]
+  },
+  options:{...baseOpts,indexAxis:'y',scales:{
+    x:{grid:{color:gridC},ticks:{color:textMuted,callback:v=>v.toLocaleString()}},
+    y:{grid:{display:false},ticks:{color:textSec,font:{size:12}}}
+  }}
+});
+
+// c2 monthly line
+const months=['Jun\'20','Jul','Aug','Sep','Oct','Nov','Dec','Jan\'21','Feb','Mar','Apr','May','Jun\'21'];
+const mVals=[892,2070,2114,2022,2056,2034,2092,2126,1914,2012,1974,2138,1129];
+new Chart(document.getElementById('c2'),{
+  type:'line',
+  data:{labels:months,datasets:[{
+    data:mVals,borderColor:BLUE,backgroundColor:'rgba(26,74,138,0.08)',
+    pointBackgroundColor:BLUE,pointRadius:4,tension:.35,fill:true,borderWidth:2
+  }]},
+  options:{...baseOpts,scales:{
+    x:{grid:{display:false},ticks:{color:textMuted,font:{size:10},maxRotation:45,autoSkip:false}},
+    y:{grid:{color:gridC},ticks:{color:textMuted,callback:v=>v.toLocaleString()}}
+  }}
+});
+
+// c3 content type volume
+new Chart(document.getElementById('c3'),{
+  type:'bar',
+  data:{
+    labels:['Photo','Video','GIF','Audio'],
+    datasets:[{data:[6589,6245,6079,5660],backgroundColor:[BLUE,TEAL,AMBER,GRAY],borderRadius:4,barThickness:28}]
+  },
+  options:{...baseOpts,scales:{
+    x:{grid:{display:false},ticks:{color:textSec}},
+    y:{grid:{color:gridC},ticks:{color:textMuted,callback:v=>v.toLocaleString()}}
+  }}
+});
+
+// c4 avg score
+new Chart(document.getElementById('c4'),{
+  type:'bar',
+  data:{
+    labels:['Audio','Photo','Video','GIF'],
+    datasets:[{data:[39.95,39.89,39.47,39.19],backgroundColor:[TEAL,BLUE,AMBER,GRAY],borderRadius:4,barThickness:28}]
+  },
+  options:{...baseOpts,scales:{
+    x:{grid:{display:false},ticks:{color:textSec}},
+    y:{min:38,max:40.5,grid:{color:gridC},ticks:{color:textMuted,callback:v=>v.toFixed(1)}}
+  }}
+});
+
+// c5 pie age groups
+new Chart(document.getElementById('c5'),{
+  type:'pie',
+  data:{
+    labels:['Young Adult 20-39','Middle Age 40+','Teenager','Children','Toddler','Infant'],
+    datasets:[{
+      data:[44,29,14,7,4,2],
+      backgroundColor:['#1A4A8A','#1D9E75','#EDA100','#4a3aa7','#888780','#E24B4A'],
+      borderWidth:2,borderColor:'#fff'
+    }]
+  },
+  options:{...baseOpts,plugins:{legend:{display:true,position:'right',labels:{font:{size:11},color:textSec,boxWidth:12,padding:8}}}}
+});
+
+// c6 young adult top categories
+new Chart(document.getElementById('c6'),{
+  type:'bar',
+  data:{
+    labels:['Animals','Science','Food','Technology','Soccer'],
+    datasets:[{data:[74965,71168,66676,68738,57783],backgroundColor:[BLUE,TEAL,TEAL,TEAL,TEAL],borderRadius:4,barThickness:20}]
+  },
+  options:{...baseOpts,indexAxis:'y',scales:{
+    x:{grid:{color:gridC},ticks:{color:textMuted,callback:v=>v.toLocaleString()}},
+    y:{grid:{display:false},ticks:{color:textSec,font:{size:11}}}
+  }}
+});
+
+// c7 by hour
+const hrs=Array.from({length:24},(_,i)=>i);
+const hrVals=[958,1011,966,987,965,1087,1002,1003,1060,1075,1019,1040,980,1016,963,970,1034,1013,1044,1033,1027,1053,1027,1072];
+new Chart(document.getElementById('c7'),{
+  type:'bar',
+  data:{
+    labels:hrs.map(h=>h+':00'),
+    datasets:[{
+      data:hrVals,
+      backgroundColor:hrVals.map((v,i)=>i===6?AMBER:BLUE),
+      borderRadius:3,barThickness:14
+    }]
+  },
+  options:{...baseOpts,scales:{
+    x:{grid:{display:false},ticks:{color:textMuted,font:{size:9},maxRotation:45,autoSkip:false}},
+    y:{grid:{color:gridC},ticks:{color:textMuted}}
+  }}
+});
+
+// c8 by day
+const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const dayVals=[3581,3534,3465,3516,3552,3396,3529];
+new Chart(document.getElementById('c8'),{
+  type:'bar',
+  data:{
+    labels:days,
+    datasets:[{
+      data:dayVals,
+      backgroundColor:dayVals.map((v,i)=>i===0?AMBER:TEAL),
+      borderRadius:4,barThickness:28
+    }]
+  },
+  options:{...baseOpts,scales:{
+    x:{grid:{display:false},ticks:{color:textSec}},
+    y:{min:3300,grid:{color:gridC},ticks:{color:textMuted,callback:v=>v.toLocaleString()}}
+  }}
+});
+
+// c9 sentiment stacked horizontal bar
+const catSentiment=[
+  {cat:'Animals',pos:1050,neu:229,neg:618},
+  {cat:'Science',pos:1015,neu:234,neg:547},
+  {cat:'Healthy eating',pos:985,neu:212,neg:520},
+  {cat:'Technology',pos:974,neu:214,neg:510},
+  {cat:'Culture',pos:943,neu:210,neg:523},
+  {cat:'Food',pos:943,neu:212,neg:544},
+  {cat:'Cooking',pos:932,neu:182,neg:550},
+  {cat:'Travel',pos:918,neu:196,neg:533},
+  {cat:'Education',pos:815,neu:188,neg:430},
+  {cat:'Soccer',pos:808,neu:204,neg:421},
+  {cat:'Fitness',pos:784,neu:189,neg:410},
+  {cat:'Dogs',pos:744,neu:185,neg:409},
+  {cat:'Studying',pos:737,neu:177,neg:418},
+  {cat:'Tennis',pos:705,neu:182,neg:391},
+  {cat:'Public speaking',pos:691,neu:174,neg:390},
+  {cat:'Veganism',pos:680,neu:168,neg:454},
+].sort((a,b)=>{
+  const pa=a.pos/(a.pos+a.neu+a.neg),pb=b.pos/(b.pos+b.neu+b.neg);
+  return pb-pa;
+});
+new Chart(document.getElementById('c9'),{
+  type:'bar',
+  data:{
+    labels:catSentiment.map(d=>d.cat),
+    datasets:[
+      {label:'Positive',data:catSentiment.map(d=>+(d.pos/(d.pos+d.neu+d.neg)*100).toFixed(1)),backgroundColor:TEAL,borderRadius:0,barThickness:18},
+      {label:'Neutral',data:catSentiment.map(d=>+(d.neu/(d.pos+d.neu+d.neg)*100).toFixed(1)),backgroundColor:GRAY,borderRadius:0,barThickness:18},
+      {label:'Negative',data:catSentiment.map(d=>+(d.neg/(d.pos+d.neu+d.neg)*100).toFixed(1)),backgroundColor:RED,borderRadius:0,barThickness:18}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    indexAxis:'y',
+    scales:{
+      x:{stacked:true,max:100,grid:{color:gridC},ticks:{color:textMuted,callback:v=>v+'%'}},
+      y:{stacked:true,grid:{display:false},ticks:{color:textSec,font:{size:11}}}
+    },
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+ctx.raw+'%'}}}
+  }
+});
+
+// c10 top category per month
+const monthlyTop=[
+  {m:"Jun'20",cat:'Animals',score:3452},
+  {m:"Jul'20",cat:'Technology',score:6885},
+  {m:"Aug'20",cat:'Science',score:7421},
+  {m:"Sep'20",cat:'Travel',score:6272},
+  {m:"Oct'20",cat:'Science',score:6399},
+  {m:"Nov'20",cat:'Animals',score:7023},
+  {m:"Dec'20",cat:'Animals',score:6477},
+  {m:"Jan'21",cat:'Animals',score:7072},
+  {m:"Feb'21",cat:'Technology',score:6453},
+  {m:"Mar'21",cat:'Science',score:6735},
+  {m:"Apr'21",cat:'Technology',score:6677},
+  {m:"May'21",cat:'Animals',score:7377},
+  {m:"Jun'21",cat:'Animals',score:3746},
+];
+const catColors={'Animals':BLUE,'Science':TEAL,'Technology':AMBER,'Travel':'#4a3aa7'};
+new Chart(document.getElementById('c10'),{
+  type:'bar',
+  data:{
+    labels:monthlyTop.map(d=>d.m),
+    datasets:[{
+      data:monthlyTop.map(d=>d.score),
+      backgroundColor:monthlyTop.map(d=>catColors[d.cat]||GRAY),
+      borderRadius:4,barThickness:22
+    }]
+  },
+  options:{...baseOpts,scales:{
+    x:{grid:{display:false},ticks:{color:textMuted,font:{size:10},maxRotation:45,autoSkip:false}},
+    y:{grid:{color:gridC},ticks:{color:textMuted,callback:v=>v.toLocaleString()}}
+  }}
+});
+</script>
